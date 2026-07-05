@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="rootContainer" styleClass="root-container" stylesheets="@../css/style.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.MainController">
+
+    <!-- Title bar -->
+    <HBox fx:id="titleBar" styleClass="title-bar" alignment="CENTER_RIGHT" prefHeight="34.0">
+        <padding>
+            <Insets top="6" right="10" bottom="0" left="10" />
+        </padding>
+        <Button fx:id="closeButton" styleClass="window-close-button" onAction="#handleExit" text="✕" focusTraversable="false" />
+    </HBox>
+
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="2" styleClass="header-section">
+        <padding>
+            <Insets top="6" right="0" bottom="18" left="0" />
+        </padding>
+        <Label text="STOPWATCH" styleClass="app-title" />
+        <Label text="Professional Timer" styleClass="app-subtitle" />
+    </VBox>
+
+    <!-- Time display -->
+    <StackPane alignment="CENTER" styleClass="time-card" VBox.vgrow="NEVER">
+        <VBox.margin>
+            <Insets left="24" right="24" bottom="20" />
+        </VBox.margin>
+        <Label fx:id="timeLabel" text="00:00:00.000" styleClass="time-label" />
+    </StackPane>
+
+    <!-- Controls -->
+    <HBox alignment="CENTER" spacing="12" styleClass="button-row">
+        <VBox.margin>
+            <Insets left="24" right="24" bottom="20" />
+        </VBox.margin>
+        <Button fx:id="startButton" text="▶  Start" styleClass="btn, btn-start" onAction="#handleStart" mnemonicParsing="false" />
+        <Button fx:id="pauseButton" text="⏸  Pause" styleClass="btn, btn-pause" onAction="#handlePause" mnemonicParsing="false" disable="true" />
+    </HBox>
+    <HBox alignment="CENTER" spacing="12" styleClass="button-row">
+        <VBox.margin>
+            <Insets left="24" right="24" bottom="22" />
+        </VBox.margin>
+        <Button fx:id="resetButton" text="■  Reset" styleClass="btn, btn-reset" onAction="#handleReset" mnemonicParsing="false" />
+        <Button fx:id="lapButton" text="➕  Lap" styleClass="btn, btn-lap" onAction="#handleLap" mnemonicParsing="false" disable="true" />
+    </HBox>
+
+    <!-- Lap list -->
+    <VBox styleClass="lap-section" VBox.vgrow="ALWAYS">
+        <VBox.margin>
+            <Insets left="24" right="24" bottom="12" />
+        </VBox.margin>
+        <Label text="Lap Times" styleClass="lap-section-title" />
+
+        <ScrollPane fx:id="lapScrollPane" fitToWidth="true" styleClass="lap-scroll-pane" VBox.vgrow="ALWAYS">
+            <VBox fx:id="lapListContainer" styleClass="lap-list-container" spacing="8">
+                <padding>
+                    <Insets top="8" right="4" bottom="8" left="4" />
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Status bar -->
+    <HBox alignment="CENTER" styleClass="status-bar">
+        <padding>
+            <Insets top="10" right="0" bottom="14" left="0" />
+        </padding>
+        <Label fx:id="statusLabel" text="Ready" styleClass="status-label, status-ready" />
+    </HBox>
+
+</VBox>
